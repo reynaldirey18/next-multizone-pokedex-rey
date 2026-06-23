@@ -1,0 +1,13 @@
+{
+  "name": "pokemon-explorer",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --parallel -r --filter shell --filter pokemon --filter berries dev",
+    "dev:shell": "pnpm --filter shell dev",
+    "dev:pokemon": "pnpm --filter pokemon dev",
+    "dev:berries": "pnpm --filter berries dev",
+    "build": "pnpm --filter pokemon build && pnpm --filter berries build && pnpm --filter shell build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint"
+  }
+}

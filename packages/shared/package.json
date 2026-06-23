@@ -1,0 +1,30 @@
+{
+  "name": "@repo/shared",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./lib/*": "./lib/*.ts",
+    "./types/pokemon": "./types/pokemon.ts",
+    "./types/berry": "./types/berry.ts",
+    "./schemas/pokemon": "./schemas/pokemon.ts",
+    "./schemas/berry": "./schemas/berry.ts",
+    "./hooks/useDebounce": "./hooks/useDebounce.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.8",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.6.0",
+    "yup": "^1.7.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "react": "^19.2.4",
+    "vitest": "^3.2.4"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "scripts": {
+    "test": "vitest run"
+  }
+}
