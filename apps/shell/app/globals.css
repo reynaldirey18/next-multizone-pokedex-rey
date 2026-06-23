@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "../../../packages/ui";
+@source "../../../packages/shared";
 
 @theme {
   --glass-bg: rgba(255, 255, 255, 0.08);
@@ -9,6 +11,7 @@
   --glass-shadow-inset:
     inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.1);
   --glass-blur: blur(16px) saturate(180%);
+  --spacing-102: 25.5rem;
 }
 
 @layer base {
@@ -110,5 +113,22 @@
 
   .glass-distort {
     filter: url(#liquid-glass) brightness(0.98);
+  }
+
+  .modal-dialog {
+    border: none;
+    padding: 0;
+    margin: auto;
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: min(90vh, 720px);
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+  }
+
+  .modal-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
   }
 }

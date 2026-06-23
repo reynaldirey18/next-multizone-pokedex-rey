@@ -51,8 +51,10 @@ export default async function PokemonPage({ searchParams }: Props) {
     <main className="max-w-7xl mx-auto px-4 py-8 flex flex-col gap-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <h1 className="text-2xl font-bold text-white/90">Pokémon Library</h1>
-        <div className="sm:w-102 flex items-center gap-3">
-          <PokemonSearch />
+        <div className="flex w-full flex-col gap-3 sm:w-102 sm:flex-row sm:items-center">
+          <div className="min-w-0 flex-1">
+            <PokemonSearch />
+          </div>
           <AddPokemonButton />
         </div>
       </div>

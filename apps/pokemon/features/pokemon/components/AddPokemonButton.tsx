@@ -11,9 +11,9 @@ export default function AddPokemonButton() {
 
   return (
     <>
-      <Button size="sm" onClick={() => setIsOpen(true)}>
-        <Plus size={14} />
-        Add Custom Pokémon
+      <Button size="sm" onClick={() => setIsOpen(true)} className="w-full sm:w-auto">
+        <Plus size={16} strokeWidth={2.25} />
+        <span>Add Custom Pokémon</span>
       </Button>
 
       <Modal

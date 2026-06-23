@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "motion/react";
+import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { cn } from "@repo/shared/lib/cn";
 
@@ -15,60 +13,56 @@ type ModalProps = {
 };
 
 export default function Modal({ isOpen, onClose, title, children, className }: ModalProps) {
-  const [mounted, setMounted] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [isOpen, onClose]);
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!isOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [isOpen]);
 
-  if (!mounted) return null;
-
-  return createPortal(
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
-          onClick={onClose}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: 20 }}
-            transition={{ duration: 0.25, ease: [0.34, 1.56, 0.64, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className={cn(
-              "bg-white/15 backdrop-blur-2xl border border-white/30 w-full max-w-md rounded-3xl p-6",
-              className
-            )}
+  return (
+    <dialog
+      ref={dialogRef}
+      className="modal-dialog"
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === dialogRef.current) onClose();
+      }}
+    >
+      <div
+        role="document"
+        aria-labelledby={title ? "modal-title" : undefined}
+        onClick={(e) => e.stopPropagation()}
+        className={cn(
+          "glass-card flex w-full max-h-[min(90vh,720px)] flex-col rounded-3xl shadow-2xl",
+          className
+        )}
+      >
+        <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-6 py-4">
+          {title ? (
+            <h2 id="modal-title" className="min-w-0 flex-1 text-lg font-semibold text-white/90">
+              {title}
+            </h2>
+          ) : (
+            <span className="flex-1" />
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="shrink-0 rounded-full p-1.5 text-white/50 transition-colors hover:bg-white/10 hover:text-white/90"
           >
-            <div className="flex items-center justify-between mb-4">
-              {title && (
-                <h2 className="text-lg font-semibold text-white/90">{title}</h2>
-              )}
-              <button
-                onClick={onClose}
-                className="ml-auto text-white/50 hover:text-white/90 transition-colors"
-              >
-                <X size={20} />
-              </button>
-            </div>
-            {children}
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>,
-    document.body
+            <X size={18} />
+          </button>
+        </div>
+        <div className="overflow-y-auto px-6 py-5">{children}</div>
+      </div>
+    </dialog>
   );
 }

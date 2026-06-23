@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import { cn } from "@repo/shared/lib/cn";
 import { LoaderCircle } from "lucide-react";
 
@@ -16,15 +15,15 @@ type ButtonProps = {
 };
 
 const sizeClass = {
-  sm: "text-xs px-3 py-1.5",
-  md: "text-sm px-5 py-2",
-  lg: "text-base px-7 py-3",
+  sm: "h-10 gap-1.5 px-3.5 text-xs",
+  md: "h-10 gap-2 px-5 text-sm",
+  lg: "h-12 gap-2 px-7 text-base",
 };
 
 const variantClass = {
-  primary: "",
-  ghost: "opacity-70 border-white/10",
-  danger: "border-red-400/40 text-red-300",
+  primary: "glass-button",
+  ghost: "bg-white/5 border border-white/15 text-white/70 hover:bg-white/10 hover:text-white/90",
+  danger: "glass-button border-red-400/40 text-red-300",
 };
 
 export default function Button({
@@ -38,21 +37,21 @@ export default function Button({
   type = "button",
 }: ButtonProps) {
   return (
-    <motion.button
-      whileTap={{ scale: 0.97 }}
+    <button
       type={type}
       onClick={onClick}
       disabled={disabled || isLoading}
       className={cn(
-        "glass-button inline-flex items-center justify-center gap-2 rounded-full font-medium",
+        "inline-flex shrink-0 items-center justify-center rounded-full font-medium leading-none whitespace-nowrap transition-all",
+        "[&_svg]:shrink-0",
         sizeClass[size],
         variantClass[variant],
         (disabled || isLoading) && "pointer-events-none opacity-50",
-        className,
+        className
       )}
     >
       {isLoading && <LoaderCircle className="animate-spin" size={16} />}
       {children}
-    </motion.button>
+    </button>
   );
 }
